@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "proofBytes": 2089,
+      "proveMs": 125.66109300000001,
+      "samples": 30,
+      "scheme": "naive",
+      "sellers": 4096,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 9.186588,
+      "solvencyVerifyMs": 1.314741,
+      "verifyMs": 9.842889000000001
+    },
+    {
+      "proofBytes": 2217,
+      "proveMs": 244.36234000000002,
+      "samples": 30,
+      "scheme": "group",
+      "sellers": 4096,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 9.201399,
+      "solvencyVerifyMs": 1.3161559999999999,
+      "verifyMs": 17.887659
+    }
+  ],
+  "experiment": "proof",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

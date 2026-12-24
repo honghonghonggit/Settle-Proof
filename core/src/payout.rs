@@ -5,15 +5,31 @@
 
 use crate::commit::B32;
 use crate::proof::Root;
+use crate::signed::payout_ticket;
 use crate::tree::{Kind, LeafData, Node, Snapshot, Tree};
 use curve25519_dalek::scalar::Scalar;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
 /// 트리를 앞에서부터 훑은 순서로 펼친 것. 예치기관에 넘기는 형식.
+#[derive(Serialize, Deserialize)]
+#[serde(tag = "t", rename_all = "camelCase")]
 pub enum Item {
-    Pad { r: Scalar, salt: B32 },
-    Leaf { seller: String, amount: u64, seq: u64, head: B32, r: Scalar, salt: B32 },
+    Pad {
+        r: Scalar,
+        #[serde(with = "crate::proof::hex32")]
+        salt: B32,
+    },
+    Leaf {
+        seller: String,
+        amount: u64,
+        seq: u64,
+        #[serde(with = "crate::proof::hex32")]
+        head: B32,
+        r: Scalar,
+        #[serde(with = "crate::proof::hex32")]
+        salt: B32,
+    },
     Join,
     Mask,
 }
@@ -51,6 +67,9 @@ pub fn open_all(tree: &Tree, snap: &Snapshot) -> Vec<Item> {
 pub struct Claim {
     pub seller: String,
     pub amount: u64,
+    /// 배분표에서 자기 줄을 찾는 열쇠. 증명에 든 소금값을 아는 판매자만 계산할 수 있다.
+    #[serde(with = "crate::proof::hex32")]
+    pub ticket: B32,
 }
 
 #[derive(Debug, thiserror::Error, PartialEq)]
@@ -122,8 +141,8 @@ pub fn verify_opening(root: &Root, items: &[Item]) -> Result<Vec<Claim>, OpenErr
     Ok(items
         .iter()
         .filter_map(|i| match i {
-            Item::Leaf { seller, amount, .. } if *amount > 0 => {
-                Some(Claim { seller: seller.clone(), amount: *amount })
+            Item::Leaf { seller, amount, salt, .. } if *amount > 0 => {
+                Some(Claim { seller: seller.clone(), amount: *amount, ticket: payout_ticket(seller, salt) })
             }
             _ => None,
         })

@@ -209,7 +209,7 @@ proptest::proptest! {
     #![proptest_config(proptest::prelude::ProptestConfig::with_cases(300))]
     #[test]
     fn allocation_is_exact_and_fair(amounts in proptest::collection::vec(1u64..10_000_000_000_000, 1..60), pct in 0u64..130) {
-        let claims: Vec<Claim> = amounts.iter().enumerate().map(|(i, a)| Claim { seller: format!("s{i:03}"), amount: *a }).collect();
+        let claims: Vec<Claim> = amounts.iter().enumerate().map(|(i, a)| Claim { seller: format!("s{i:03}"), amount: *a, ticket: [0; 32] }).collect();
         let total: u64 = amounts.iter().sum();
         let fund = (total as u128 * pct as u128 / 100) as u64;
         let out = allocate(&claims, fund);

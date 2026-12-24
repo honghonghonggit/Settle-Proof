@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "allocateSec": 0.000190789,
+      "fundShare": 0.6,
+      "openSec": 0.003869985,
+      "paidEqualsFund": true,
+      "sellers": 4096,
+      "verifySec": 0.152867303
+    }
+  ],
+  "experiment": "payout",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

@@ -2,3 +2,12 @@
 name = "settle-prover"
 version = "0.1.0"
 edition = "2021"
+description = "증명 생성 서버. PG 내부망에서만 접근한다."
+
+[dependencies]
+settle-core = { path = "../core" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"

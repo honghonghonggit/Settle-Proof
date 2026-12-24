@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: ${TEST_PG_DB_URL:jdbc:postgresql://localhost:5432/settle_pg_test}
+  flyway:
+    clean-disabled: false
+pg:
+  key-file: target/test-pg.key

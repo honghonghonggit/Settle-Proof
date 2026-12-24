@@ -1,0 +1,17 @@
+# DAPOL+ 공개 구현을 우리 실험과 같은 판매자 수, 높이, 스레드 수로 재기 위한 별도 프로그램.
+[package]
+name = "dapol-baseline"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dapol = "=0.4.0"
+serde_json = "1"
+bincode = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace]

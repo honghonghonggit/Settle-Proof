@@ -1,0 +1,18 @@
+server:
+  port: 8461
+spring:
+  application:
+    name: bank
+  datasource:
+    url: ${BANK_DB_URL:jdbc:postgresql://localhost:5432/settle_bank}
+    username: ${DB_USER:settle}
+    password: ${DB_PASSWORD:settle}
+  web:
+    resources:
+      # 검증 화면은 결제대행사가 아니라 은행이 배포한다. 결제대행사가 주면 검증기 자체를 속일 수 있다.
+      static-locations: ${WEB_DIR:file:../../web/dist/}
+bank:
+  id: bank-demo
+  key-file: ${BANK_KEY_FILE:../../run/bank.key}
+  # 청산 때 명부를 다시 계산하는 프로그램. 결제대행사 것과 따로 띄운다.
+  verifier-url: ${BANK_VERIFIER_URL:http://127.0.0.1:8471}

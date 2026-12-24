@@ -1,0 +1,17 @@
+server:
+  port: 8460
+spring:
+  application:
+    name: pg
+  datasource:
+    url: ${PG_DB_URL:jdbc:postgresql://localhost:5432/settle_pg}
+    username: ${DB_USER:settle}
+    password: ${DB_PASSWORD:settle}
+pg:
+  id: pg-demo
+  key-file: ${PG_KEY_FILE:../../run/pg.key}
+  bank-url: ${BANK_URL:http://127.0.0.1:8461}
+  prover-url: ${PROVER_URL:http://127.0.0.1:8470}
+  # 의무 외부관리 비율(%). 2026-12-17부터 60, 1년마다 80, 100.
+  required-ratio: 60
+  web-origin: ${WEB_ORIGIN:http://localhost:8461}

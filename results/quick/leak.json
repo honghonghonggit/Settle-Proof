@@ -1,0 +1,436 @@
+{
+  "data": {
+    "linkEpochs": 24,
+    "rows": [
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5400445757597124,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0125,
+        "refreshedShare": 0.012896137852822582,
+        "scheme": "naive",
+        "standardError": 0.010423081936953339,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.7275829352220837,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.25,
+        "refreshedShare": 0.012896137852822582,
+        "scheme": "naive",
+        "standardError": 0.012692670552567075,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.9286128395621556,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.875,
+        "refreshedShare": 0.012896137852822582,
+        "scheme": "naive",
+        "standardError": 0.01732548611053348,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5062833794198485,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.006123490765207056,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5231967049289178,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0125,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.014082438963420174,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5846523956200393,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.075,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.027657280626151998,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5048480081495881,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.0020036338801516732,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5055411589859509,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.004720627305688606,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.504990144973033,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.009146646166389534,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5054166666666666,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0125,
+        "refreshedShare": 0.18773626512096775,
+        "scheme": "group",
+        "standardError": 0.005416666666666668,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5649489962408929,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.125,
+        "refreshedShare": 0.18773626512096775,
+        "scheme": "group",
+        "standardError": 0.012500309141030742,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.8247141625413201,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.5875,
+        "refreshedShare": 0.18773626512096775,
+        "scheme": "group",
+        "standardError": 0.014762039285646684,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5041666666666667,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.349640877016129,
+        "scheme": "group+20%",
+        "standardError": 0.004166666666666666,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5543973771100256,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.349640877016129,
+        "scheme": "group+20%",
+        "standardError": 0.012702697969992526,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.7370443443139192,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0875,
+        "refreshedShare": 0.349640877016129,
+        "scheme": "group+20%",
+        "standardError": 0.016114794609675073,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5025,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5948683215725807,
+        "scheme": "group+50%",
+        "standardError": 0.0025000000000000022,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5270110003461881,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5948683215725807,
+        "scheme": "group+50%",
+        "standardError": 0.006562739560357412,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.6043260547679464,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5948683215725807,
+        "scheme": "group+50%",
+        "standardError": 0.01385748240855174,
+        "world": "quiet"
+      },
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 1.0,
+        "scheme": "rebuild",
+        "standardError": 0.0,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.4997139498949193,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0125,
+        "refreshedShare": 0.17524571572580647,
+        "scheme": "naive",
+        "standardError": 0.006040887676570417,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5310949709736728,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0375,
+        "refreshedShare": 0.17524571572580647,
+        "scheme": "naive",
+        "standardError": 0.01401042339656091,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.6777949746633263,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.325,
+        "refreshedShare": 0.17524571572580647,
+        "scheme": "naive",
+        "standardError": 0.03483563059770642,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5033319885379088,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0125,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.006728383693600309,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.521093225071936,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0375,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.014430159153849133,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.6364428605132771,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.25,
+        "refreshedShare": 0.19970703125,
+        "scheme": "cover20%",
+        "standardError": 0.03146166341380332,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.4963969900405154,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.0019867239936948423,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5040011320311264,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.007853401605843547,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5321227531685199,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.5,
+        "scheme": "cover50%",
+        "standardError": 0.009765806243074559,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.4980213651680875,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9542905745967741,
+        "scheme": "group",
+        "standardError": 0.0024911077314385263,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5016215902291143,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9542905745967741,
+        "scheme": "group",
+        "standardError": 0.004415961480844676,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5153036378599396,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9542905745967741,
+        "scheme": "group",
+        "standardError": 0.005210296528962746,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.49847425263504985,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9641664566532258,
+        "scheme": "group+20%",
+        "standardError": 0.0025989621028198566,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.4991888129570397,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9641664566532258,
+        "scheme": "group+20%",
+        "standardError": 0.004550279856019875,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5114361971919474,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9641664566532258,
+        "scheme": "group+20%",
+        "standardError": 0.005758325177110495,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.4987861703369132,
+        "colluderShare": 0.00048828125,
+        "colluders": 1,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9782006048387095,
+        "scheme": "group+50%",
+        "standardError": 0.0029179811368440383,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5017100749846913,
+        "colluderShare": 0.009765625,
+        "colluders": 20,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9782006048387095,
+        "scheme": "group+50%",
+        "standardError": 0.004926717313377878,
+        "world": "mixed"
+      },
+      {
+        "balancedAccuracy": 0.5025494297371631,
+        "colluderShare": 0.09765625,
+        "colluders": 200,
+        "exposedShare": 0.0,
+        "refreshedShare": 0.9782006048387095,
+        "scheme": "group+50%",
+        "standardError": 0.007595363607929329,
+        "world": "mixed"
+      }
+    ],
+    "seeds": 8,
+    "sellers": 2048,
+    "spyEpochs": 38,
+    "targets": 10
+  },
+  "experiment": "leak",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "data": {
+    "days": 30,
+    "leadMinutes": 5,
+    "rows": [
+      {
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 1440,
+        "missingShare": 0.9923611111111111,
+        "standardError": 0.0
+      },
+      {
+        "caught": 1.0,
+        "check": "randomInstant",
+        "intervalMin": 1440,
+        "missingShare": 0.9923611111111111,
+        "standardError": 0.0
+      },
+      {
+        "caught": 1.0,
+        "check": "periodMinimum",
+        "intervalMin": 1440,
+        "missingShare": 0.9923611111111111,
+        "standardError": 0.0
+      },
+      {
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 60,
+        "missingShare": 0.8166666666666667,
+        "standardError": 0.0
+      },
+      {
+        "caught": 1.0,
+        "check": "randomInstant",
+        "intervalMin": 60,
+        "missingShare": 0.8166666666666667,
+        "standardError": 0.0
+      },
+      {
+        "caught": 1.0,
+        "check": "periodMinimum",
+        "intervalMin": 60,
+        "missingShare": 0.8166666666666667,
+        "standardError": 0.0
+      },
+      {
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 10,
+        "missingShare": 0.0,
+        "standardError": 0.0
+      },
+      {
+        "caught": 0.0,
+        "check": "randomInstant",
+        "intervalMin": 10,
+        "missingShare": 0.0,
+        "standardError": 0.0
+      },
+      {
+        "caught": 0.0,
+        "check": "periodMinimum",
+        "intervalMin": 10,
+        "missingShare": 0.0,
+        "standardError": 0.0
+      }
+    ],
+    "trials": 200
+  },
+  "experiment": "window",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

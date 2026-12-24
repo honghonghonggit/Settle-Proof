@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: ${TEST_BANK_DB_URL:jdbc:postgresql://localhost:5432/settle_bank_test}
+  flyway:
+    clean-disabled: false
+bank:
+  key-file: target/test-bank.key

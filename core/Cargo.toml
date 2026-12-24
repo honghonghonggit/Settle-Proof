@@ -11,7 +11,7 @@ prover = ["dep:rayon"]
 
 [dependencies]
 bulletproofs = "5.0.0"
-curve25519-dalek = { version = "4", features = ["digest", "precomputed-tables"] }
+curve25519-dalek = { version = "4", features = ["digest", "precomputed-tables", "serde"] }
 merlin = "3"
 blake3 = "1"
 rand = "0.8"

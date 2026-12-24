@@ -86,16 +86,26 @@ pub struct Custody {
     pub root_hash: B32,
     /// 회차 마감 때 잔액.
     pub balance: u64,
-    /// 직전 회차부터 이번 회차까지 가장 낮았던 잔액. 검사 순간에만 돈을 넣는 꼼수를 드러낸다.
-    pub min_balance: u64,
+    /// 직전 회차 뒤로 PG가 뺐다가 마감 전에 도로 넣은 돈. 검사 순간에만 채우는 꼼수라 인정하지 않는다.
+    /// 구간 최저 잔액을 쓰지 않는 이유: 낮에 판매자에게 정상 지급한 날에도 최저 잔액은 내려가 오경보가 난다.
+    pub returned: u64,
     pub at: u64,
 }
 
 impl Custody {
+    /// 예치 비율을 따질 때 인정하는 금액.
+    pub fn effective(&self) -> u64 {
+        self.balance.saturating_sub(self.returned)
+    }
     pub fn canonical(&self) -> String {
         format!(
             "settle-proof/custody/v1|{}|{}|{}|{}|{}|{}|{}",
-            self.bank, self.pg, self.epoch, hex::encode(self.root_hash), self.balance, self.min_balance, self.at
+            self.bank, self.pg, self.epoch, hex::encode(self.root_hash), self.balance, self.returned, self.at
         )
     }
+}
+
+/// 파산 배분표에서 자기 줄을 찾는 열쇠. 증명에 든 소금값을 아는 판매자만 계산할 수 있다.
+pub fn payout_ticket(seller: &str, salt: &B32) -> B32 {
+    crate::commit::hash("settle-proof v1 payout ticket", &[seller.as_bytes(), salt])
 }
