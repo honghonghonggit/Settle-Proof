@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "proofBytes": 2281,
+      "proveMs": 250.744167,
+      "samples": 30,
+      "scheme": "naive",
+      "sellers": 16384,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 8.288109,
+      "solvencyVerifyMs": 1.251857,
+      "verifyMs": 18.104235
+    },
+    {
+      "proofBytes": 2345,
+      "proveMs": 250.332188,
+      "samples": 30,
+      "scheme": "group",
+      "sellers": 16384,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 8.291714,
+      "solvencyVerifyMs": 1.244837,
+      "verifyMs": 17.907986
+    },
+    {
+      "proofBytes": 2473,
+      "proveMs": 250.52123300000002,
+      "samples": 30,
+      "scheme": "naive",
+      "sellers": 131072,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 8.307473,
+      "solvencyVerifyMs": 1.2542980000000001,
+      "verifyMs": 18.08147
+    },
+    {
+      "proofBytes": 2537,
+      "proveMs": 250.04647899999998,
+      "samples": 30,
+      "scheme": "group",
+      "sellers": 131072,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 8.463362,
+      "solvencyVerifyMs": 1.284556,
+      "verifyMs": 18.037326
+    },
+    {
+      "proofBytes": 2665,
+      "proveMs": 252.49895700000002,
+      "samples": 30,
+      "scheme": "naive",
+      "sellers": 1048576,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 8.414949,
+      "solvencyVerifyMs": 1.262589,
+      "verifyMs": 18.186334
+    },
+    {
+      "proofBytes": 2729,
+      "proveMs": 253.623892,
+      "samples": 30,
+      "scheme": "group",
+      "sellers": 1048576,
+      "solvencyBytes": 672,
+      "solvencyProveMs": 19.935296,
+      "solvencyVerifyMs": 2.958793,
+      "verifyMs": 18.28558
+    }
+  ],
+  "experiment": "proof",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

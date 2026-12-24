@@ -1,7 +1,8 @@
 // 판매자 기기에서 도는 검증. 서버가 "정상"이라고 말해 주는 값은 하나도 쓰지 않는다.
 import init, { check_epoch, check_receipt, judge_case, payout_ticket } from "./wasm/settle_wasm";
 
-export const PG_URL = import.meta.env.VITE_PG_URL ?? "http://localhost:8460";
+/** 시연에서는 vite가 /pg는 결제대행사로, /public은 은행으로 넘긴다(vite.config.ts). */
+export const PG_URL = "/pg";
 
 export interface Receipt {
   pg: string; seller: string; seq: number; kind: string; amount: number;
@@ -36,7 +37,7 @@ export const loadVerifier = () => (ready ??= init());
 async function get<T>(url: string, headers: Record<string, string> = {}): Promise<T | null> {
   const r = await fetch(url, { headers });
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`${new URL(url, location.href).pathname} 응답 ${r.status}`);
+  if (!r.ok) throw new Error(`${url} 응답 ${r.status}`);
   return r.json();
 }
 

@@ -1,0 +1,13 @@
+{
+  "name": "Settle-Proof",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "21", "installMaven": "true" },
+    "ghcr.io/devcontainers/features/rust:1": { "targets": "wasm32-unknown-unknown" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "hostRequirements": { "cpus": 4 },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [5173],
+  "portsAttributes": { "5173": { "label": "판매자 화면", "onAutoForward": "openBrowser" } }
+}

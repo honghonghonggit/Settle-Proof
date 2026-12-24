@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 const assert = require("assert");
 
-const URL = "http://localhost:8461/index.html";
+const URL = "http://localhost:5173/";
 const shots = process.argv[2];
 
 (async () => {

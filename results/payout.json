@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "allocateSec": 0.00089352,
+      "fundShare": 0.6,
+      "openSec": 0.013338376,
+      "paidEqualsFund": true,
+      "sellers": 16384,
+      "verifySec": 0.68050852
+    },
+    {
+      "allocateSec": 0.008133133,
+      "fundShare": 0.6,
+      "openSec": 0.111179694,
+      "paidEqualsFund": true,
+      "sellers": 131072,
+      "verifySec": 5.463883828
+    },
+    {
+      "allocateSec": 0.446450015,
+      "fundShare": 0.6,
+      "openSec": 1.058148151,
+      "paidEqualsFund": true,
+      "sellers": 1048576,
+      "verifySec": 44.686725222
+    }
+  ],
+  "experiment": "payout",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

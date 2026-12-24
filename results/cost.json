@@ -1,0 +1,774 @@
+{
+  "data": [
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 0.809631965,
+      "newNodes": 140571,
+      "refreshedLeaves": 16384,
+      "scheme": "rebuild",
+      "sellers": 16384,
+      "snapshotMb": 42.733584,
+      "updateMedianSec": 0.691613652,
+      "updateSec": [
+        0.691613652,
+        0.647532709,
+        0.732167129,
+        0.648729102,
+        0.700025616
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 0.809631965,
+      "newNodes": 140761,
+      "refreshedLeaves": 16384,
+      "scheme": "rebuild",
+      "sellers": 16384,
+      "snapshotMb": 42.791344,
+      "updateMedianSec": 0.708871497,
+      "updateSec": [
+        0.590892693,
+        0.708871497,
+        0.698010126,
+        0.770599996,
+        0.954375128
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 0.809631965,
+      "newNodes": 140979,
+      "refreshedLeaves": 16384,
+      "scheme": "rebuild",
+      "sellers": 16384,
+      "snapshotMb": 42.857616,
+      "updateMedianSec": 0.707543254,
+      "updateSec": [
+        0.809271073,
+        0.576557347,
+        0.707543254,
+        0.872426483,
+        0.693318534
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 0.795003242,
+      "newNodes": 239,
+      "refreshedLeaves": 16,
+      "scheme": "naive",
+      "sellers": 16384,
+      "snapshotMb": 0.072656,
+      "updateMedianSec": 0.001844566,
+      "updateSec": [
+        0.001862458,
+        0.001869956,
+        0.0018257,
+        0.001844566,
+        0.001738772
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 0.795003242,
+      "newNodes": 1956,
+      "refreshedLeaves": 164,
+      "scheme": "naive",
+      "sellers": 16384,
+      "snapshotMb": 0.594624,
+      "updateMedianSec": 0.007914661,
+      "updateSec": [
+        0.006581601,
+        0.008694776,
+        0.007421024,
+        0.008426251,
+        0.007914661
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 0.795003242,
+      "newNodes": 13898,
+      "refreshedLeaves": 1638,
+      "scheme": "naive",
+      "sellers": 16384,
+      "snapshotMb": 4.224992,
+      "updateMedianSec": 0.053972265,
+      "updateSec": [
+        0.045223556,
+        0.053972265,
+        0.054005098,
+        0.058220571,
+        0.052170993
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 0.748904177,
+      "newNodes": 24585,
+      "refreshedLeaves": 3276,
+      "scheme": "cover20%",
+      "sellers": 16384,
+      "snapshotMb": 7.47384,
+      "updateMedianSec": 0.10693753,
+      "updateSec": [
+        0.10693753,
+        0.107922996,
+        0.091993769,
+        0.083580404,
+        0.10880196
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 0.748904177,
+      "newNodes": 24581,
+      "refreshedLeaves": 3276,
+      "scheme": "cover20%",
+      "sellers": 16384,
+      "snapshotMb": 7.472624,
+      "updateMedianSec": 0.091887149,
+      "updateSec": [
+        0.079929008,
+        0.099009775,
+        0.091887149,
+        0.069774045,
+        0.101072289
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 0.748904177,
+      "newNodes": 24636,
+      "refreshedLeaves": 3276,
+      "scheme": "cover20%",
+      "sellers": 16384,
+      "snapshotMb": 7.489344,
+      "updateMedianSec": 0.090119978,
+      "updateSec": [
+        0.090119978,
+        0.084874829,
+        0.095202783,
+        0.109489402,
+        0.082259902
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 0.690805314,
+      "newNodes": 5257,
+      "refreshedLeaves": 256,
+      "scheme": "group",
+      "sellers": 16384,
+      "snapshotMb": 1.598128,
+      "updateMedianSec": 0.023092225,
+      "updateSec": [
+        0.021481126,
+        0.028717238,
+        0.023092225,
+        0.032236574,
+        0.022639033
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 0.690805314,
+      "newNodes": 24444,
+      "refreshedLeaves": 2512,
+      "scheme": "group",
+      "sellers": 16384,
+      "snapshotMb": 7.430976,
+      "updateMedianSec": 0.086905811,
+      "updateSec": [
+        0.125144876,
+        0.084320298,
+        0.115524676,
+        0.086905811,
+        0.0836132
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 0.690805314,
+      "newNodes": 114312,
+      "refreshedLeaves": 13072,
+      "scheme": "group",
+      "sellers": 16384,
+      "snapshotMb": 34.750848,
+      "updateMedianSec": 0.463408862,
+      "updateSec": [
+        0.463408862,
+        0.447643681,
+        0.53158383,
+        0.471358039,
+        0.443947758
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 0.509635561,
+      "newNodes": 30341,
+      "refreshedLeaves": 3200,
+      "scheme": "group+20%",
+      "sellers": 16384,
+      "snapshotMb": 9.223664,
+      "updateMedianSec": 0.131781109,
+      "updateSec": [
+        0.146076498,
+        0.121054479,
+        0.151838978,
+        0.102191183,
+        0.131781109
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 0.509635561,
+      "newNodes": 49056,
+      "refreshedLeaves": 5392,
+      "scheme": "group+20%",
+      "sellers": 16384,
+      "snapshotMb": 14.913024,
+      "updateMedianSec": 0.184172049,
+      "updateSec": [
+        0.174102729,
+        0.169547349,
+        0.198470311,
+        0.324376318,
+        0.184172049
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 0.509635561,
+      "newNodes": 119385,
+      "refreshedLeaves": 13664,
+      "scheme": "group+20%",
+      "sellers": 16384,
+      "snapshotMb": 36.29304,
+      "updateMedianSec": 0.464977678,
+      "updateSec": [
+        0.503887069,
+        0.482139331,
+        0.423458316,
+        0.464977678,
+        0.45947037
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 4.23635775,
+      "newNodes": 1126179,
+      "refreshedLeaves": 131072,
+      "scheme": "rebuild",
+      "sellers": 131072,
+      "snapshotMb": 342.358416,
+      "updateMedianSec": 4.114657335,
+      "updateSec": [
+        4.114657335,
+        4.162528484,
+        3.944381508,
+        3.834537194,
+        4.198591711
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 4.23635775,
+      "newNodes": 1126441,
+      "refreshedLeaves": 131072,
+      "scheme": "rebuild",
+      "sellers": 131072,
+      "snapshotMb": 342.438064,
+      "updateMedianSec": 4.211368539,
+      "updateSec": [
+        4.211368539,
+        5.019730098,
+        5.789885175,
+        3.9429652920000002,
+        3.851973901
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 4.23635775,
+      "newNodes": 1127205,
+      "refreshedLeaves": 131072,
+      "scheme": "rebuild",
+      "sellers": 131072,
+      "snapshotMb": 342.67032,
+      "updateMedianSec": 3.827806093,
+      "updateSec": [
+        3.827806093,
+        3.841427563,
+        3.822141042,
+        3.821281789,
+        3.888466103
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 4.059678733,
+      "newNodes": 1973,
+      "refreshedLeaves": 131,
+      "scheme": "naive",
+      "sellers": 131072,
+      "snapshotMb": 0.599792,
+      "updateMedianSec": 0.007823565,
+      "updateSec": [
+        0.010625176,
+        0.010177073,
+        0.007823565,
+        0.007367855,
+        0.006897636
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 4.059678733,
+      "newNodes": 15414,
+      "refreshedLeaves": 1311,
+      "scheme": "naive",
+      "sellers": 131072,
+      "snapshotMb": 4.685856,
+      "updateMedianSec": 0.033444898,
+      "updateSec": [
+        0.034155966,
+        0.032643427,
+        0.033444898,
+        0.033249096,
+        0.034499384
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 4.059678733,
+      "newNodes": 111199,
+      "refreshedLeaves": 13107,
+      "scheme": "naive",
+      "sellers": 131072,
+      "snapshotMb": 33.804496,
+      "updateMedianSec": 0.277760238,
+      "updateSec": [
+        0.277760238,
+        0.2734184,
+        0.265818748,
+        0.279331342,
+        0.317848797
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 4.982825214,
+      "newNodes": 196983,
+      "refreshedLeaves": 26214,
+      "scheme": "cover20%",
+      "sellers": 131072,
+      "snapshotMb": 59.882832,
+      "updateMedianSec": 0.46645645,
+      "updateSec": [
+        0.581309387,
+        0.464085081,
+        0.499498893,
+        0.462044051,
+        0.46645645
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 4.982825214,
+      "newNodes": 196940,
+      "refreshedLeaves": 26214,
+      "scheme": "cover20%",
+      "sellers": 131072,
+      "snapshotMb": 59.86976,
+      "updateMedianSec": 0.466951711,
+      "updateSec": [
+        0.464892466,
+        0.465185084,
+        0.466951711,
+        0.46984045,
+        0.472265078
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 4.982825214,
+      "newNodes": 197026,
+      "refreshedLeaves": 26214,
+      "scheme": "cover20%",
+      "sellers": 131072,
+      "snapshotMb": 59.895904,
+      "updateMedianSec": 0.476373312,
+      "updateSec": [
+        0.473653729,
+        0.472208011,
+        0.476373312,
+        0.478966926,
+        0.478737264
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 3.917585731,
+      "newNodes": 42546,
+      "refreshedLeaves": 2096,
+      "scheme": "group",
+      "sellers": 131072,
+      "snapshotMb": 12.933984,
+      "updateMedianSec": 0.124782508,
+      "updateSec": [
+        0.125974365,
+        0.12450327,
+        0.123227465,
+        0.124782508,
+        0.125011244
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 3.917585731,
+      "newNodes": 190215,
+      "refreshedLeaves": 19456,
+      "scheme": "group",
+      "sellers": 131072,
+      "snapshotMb": 57.82536,
+      "updateMedianSec": 0.629604798,
+      "updateSec": [
+        0.621555788,
+        0.629604798,
+        0.630529838,
+        0.632848072,
+        0.628849437
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 3.917585731,
+      "newNodes": 932759,
+      "refreshedLeaves": 106464,
+      "scheme": "group",
+      "sellers": 131072,
+      "snapshotMb": 283.558736,
+      "updateMedianSec": 3.191460358,
+      "updateSec": [
+        3.134690692,
+        3.144902505,
+        3.284387943,
+        3.191460358,
+        3.224536693
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 4.24520548,
+      "newNodes": 257670,
+      "refreshedLeaves": 27312,
+      "scheme": "group+20%",
+      "sellers": 131072,
+      "snapshotMb": 78.33168,
+      "updateMedianSec": 1.042513426,
+      "updateSec": [
+        0.992759655,
+        1.619925045,
+        1.042513426,
+        0.934298774,
+        1.396604985
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 4.24520548,
+      "newNodes": 384848,
+      "refreshedLeaves": 42256,
+      "scheme": "group+20%",
+      "sellers": 131072,
+      "snapshotMb": 116.993792,
+      "updateMedianSec": 1.46376613,
+      "updateSec": [
+        1.622511244,
+        1.332600825,
+        1.46376613,
+        1.330143001,
+        1.495684556
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 4.24520548,
+      "newNodes": 977919,
+      "refreshedLeaves": 111712,
+      "scheme": "group+20%",
+      "sellers": 131072,
+      "snapshotMb": 297.287376,
+      "updateMedianSec": 3.893815178,
+      "updateSec": [
+        3.6971990200000002,
+        4.096105698,
+        4.914635769,
+        3.893815178,
+        3.423773927
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 43.259457338,
+      "newNodes": 9014401,
+      "refreshedLeaves": 1048576,
+      "scheme": "rebuild",
+      "sellers": 1048576,
+      "snapshotMb": 2740.377904,
+      "updateMedianSec": 49.993717576,
+      "updateSec": [
+        50.440364093,
+        49.993717576,
+        49.145383114,
+        50.967107699,
+        41.045681987
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 43.259457338,
+      "newNodes": 9015811,
+      "refreshedLeaves": 1048576,
+      "scheme": "rebuild",
+      "sellers": 1048576,
+      "snapshotMb": 2740.806544,
+      "updateMedianSec": 33.899160169,
+      "updateSec": [
+        40.196019865,
+        33.899160169,
+        31.06899905,
+        36.27904892,
+        32.274934356
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 43.259457338,
+      "newNodes": 9015875,
+      "refreshedLeaves": 1048576,
+      "scheme": "rebuild",
+      "sellers": 1048576,
+      "snapshotMb": 2740.826,
+      "updateMedianSec": 33.35378868,
+      "updateSec": [
+        38.393683362,
+        33.35378868,
+        32.648373487,
+        31.62640296,
+        34.213137006
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 33.05018253,
+      "newNodes": 15807,
+      "refreshedLeaves": 1049,
+      "scheme": "naive",
+      "sellers": 1048576,
+      "snapshotMb": 4.805328,
+      "updateMedianSec": 0.034116381,
+      "updateSec": [
+        0.03219144,
+        0.036130957,
+        0.037859035,
+        0.034116381,
+        0.032507333
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 33.05018253,
+      "newNodes": 123730,
+      "refreshedLeaves": 10486,
+      "scheme": "naive",
+      "sellers": 1048576,
+      "snapshotMb": 37.61392,
+      "updateMedianSec": 0.269866338,
+      "updateSec": [
+        0.261973803,
+        0.267700152,
+        0.276288932,
+        0.269866338,
+        0.31118
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 33.05018253,
+      "newNodes": 890396,
+      "refreshedLeaves": 104858,
+      "scheme": "naive",
+      "sellers": 1048576,
+      "snapshotMb": 270.680384,
+      "updateMedianSec": 2.141319686,
+      "updateSec": [
+        2.265922613,
+        2.118862289,
+        2.128533648,
+        2.141319686,
+        2.145003285
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 37.115367554,
+      "newNodes": 1575802,
+      "refreshedLeaves": 209715,
+      "scheme": "cover20%",
+      "sellers": 1048576,
+      "snapshotMb": 479.043808,
+      "updateMedianSec": 3.753482747,
+      "updateSec": [
+        3.823313616,
+        3.715135877,
+        3.724251982,
+        3.766284359,
+        3.753482747
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 37.115367554,
+      "newNodes": 1575705,
+      "refreshedLeaves": 209715,
+      "scheme": "cover20%",
+      "sellers": 1048576,
+      "snapshotMb": 479.01432,
+      "updateMedianSec": 3.820427082,
+      "updateSec": [
+        3.766586751,
+        3.786969999,
+        3.840831755,
+        3.89859378,
+        3.820427082
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 37.115367554,
+      "newNodes": 1576898,
+      "refreshedLeaves": 209715,
+      "scheme": "cover20%",
+      "sellers": 1048576,
+      "snapshotMb": 479.376992,
+      "updateMedianSec": 3.961744402,
+      "updateSec": [
+        4.655916247,
+        3.914752205,
+        3.910450438,
+        3.965340881,
+        3.961744402
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 37.508799038,
+      "newNodes": 338952,
+      "refreshedLeaves": 16624,
+      "scheme": "group",
+      "sellers": 1048576,
+      "snapshotMb": 103.041408,
+      "updateMedianSec": 1.009876581,
+      "updateSec": [
+        1.012294998,
+        1.006077618,
+        1.015413666,
+        1.009876581,
+        0.98959527
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 37.508799038,
+      "newNodes": 1531307,
+      "refreshedLeaves": 156352,
+      "scheme": "group",
+      "sellers": 1048576,
+      "snapshotMb": 465.517328,
+      "updateMedianSec": 5.07906388,
+      "updateSec": [
+        5.049959647,
+        5.078709904,
+        5.07906388,
+        5.134368921,
+        7.24930154
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 37.508799038,
+      "newNodes": 7481594,
+      "refreshedLeaves": 853296,
+      "scheme": "group",
+      "sellers": 1048576,
+      "snapshotMb": 2274.404576,
+      "updateMedianSec": 25.860395899,
+      "updateSec": [
+        25.761812606,
+        25.928791294,
+        25.860395899,
+        26.853879226,
+        25.533639707
+      ]
+    },
+    {
+      "activeRate": 0.001,
+      "firstBuildSec": 32.278090209,
+      "newNodes": 2119579,
+      "refreshedLeaves": 225312,
+      "scheme": "group+20%",
+      "sellers": 1048576,
+      "snapshotMb": 644.352016,
+      "updateMedianSec": 7.093334939,
+      "updateSec": [
+        6.93508863,
+        7.093334939,
+        7.038538723,
+        7.150793403,
+        7.197777263
+      ]
+    },
+    {
+      "activeRate": 0.01,
+      "firstBuildSec": 32.278090209,
+      "newNodes": 3089228,
+      "refreshedLeaves": 338864,
+      "scheme": "group+20%",
+      "sellers": 1048576,
+      "snapshotMb": 939.125312,
+      "updateMedianSec": 10.536384653,
+      "updateSec": [
+        10.329719681,
+        10.550931527,
+        10.426139079,
+        10.536384653,
+        11.856957208
+      ]
+    },
+    {
+      "activeRate": 0.1,
+      "firstBuildSec": 32.278090209,
+      "newNodes": 7809784,
+      "refreshedLeaves": 891760,
+      "scheme": "group+20%",
+      "sellers": 1048576,
+      "snapshotMb": 2374.174336,
+      "updateMedianSec": 31.707152894,
+      "updateSec": [
+        28.113142196,
+        32.587207971,
+        35.578345782,
+        31.707152894,
+        30.661635101
+      ]
+    }
+  ],
+  "experiment": "cost",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}

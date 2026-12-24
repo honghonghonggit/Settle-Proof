@@ -22,6 +22,11 @@ wait_for() {
   echo "시작 실패: $1 (run/*.log 확인)"; exit 1
 }
 
+wait_for_port() {
+  for _ in $(seq 1 120); do (echo > "/dev/tcp/localhost/$1") 2>/dev/null && return 0; sleep 0.5; done
+  echo "시작 실패: 포트 $1 (run/*.log 확인)"; exit 1
+}
+
 case "${1:-start}" in
   stop) stop; exit 0 ;;
   reset)
@@ -39,8 +44,10 @@ esac
 
 launch prover env PROVER_KEY_FILE=run/prover.key PROVER_ADDR=127.0.0.1:8470 HEIGHT=14 GROUP_LEVEL=6 target/release/settle-prover
 launch verifier env PROVER_KEY_FILE=run/verifier.key PROVER_ADDR=127.0.0.1:8471 target/release/settle-prover
-launch bank env BANK_KEY_FILE=run/bank.key WEB_DIR=file:web/dist/ java -jar server/bank/target/bank-0.1.0-SNAPSHOT.jar
-wait_for http://localhost:8461/index.html
+launch bank env BANK_KEY_FILE=run/bank.key java -jar server/bank/target/bank-0.1.0-SNAPSHOT.jar
+wait_for_port 8461
 launch pg env PG_KEY_FILE=run/pg.key java -jar server/pg/target/pg-0.1.0-SNAPSHOT.jar --spring.profiles.active=demo
 wait_for http://localhost:8460/demo/state
-echo "http://localhost:8461/index.html"
+launch web node web/node_modules/vite/bin/vite.js preview web
+wait_for http://localhost:5173/
+echo "화면: http://localhost:5173"
