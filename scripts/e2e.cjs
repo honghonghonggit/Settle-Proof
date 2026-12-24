@@ -71,6 +71,7 @@ const shots = process.argv[2];
     const [paid, claim] = [await title(), await body()].map((s) => Number(s.match(/([\d,]+)원/)[1].replace(/,/g, "")));
     assert(paid > 0 && paid < claim, `${paid} / ${claim}`);
   });
+  await step("청산 뒤에는 새 회차를 받지 않는다", async () => { await act("close"); assert.match(await page.locator(".error").innerText(), /청산이 시작돼/); });
   await step("휴대폰 너비에서 가로로 넘치지 않는다", async () => {
     await page.setViewportSize({ width: 375, height: 800 });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

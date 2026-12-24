@@ -51,7 +51,7 @@ function headline(): { tone: "ok" | "bad" | "warn"; title: string; body: string 
 }
 
 function cell(ok: boolean | null, label: string) {
-  return `<span class="mark ${ok === null ? "none" : ok ? "ok" : "bad"}" title="${label}">${ok === null ? "–" : ok ? "✓" : "✕"}</span>`;
+  return `<span class="mark ${ok === null ? "none" : ok ? "ok" : "bad"}" title="${label}" aria-label="${label}: ${ok === null ? "해당 없음" : ok ? "예" : "아니오"}">${ok === null ? "–" : ok ? "✓" : "✕"}</span>`;
 }
 
 function sellerView(): string {
@@ -69,12 +69,12 @@ function sellerView(): string {
     <p class="owed"><span>영수증으로 계산한 받을 돈</span><b>${won(s.balance)}</b></p>
     <h2>회차별 확인</h2>
     <table class="epochs">
-      <thead><tr><th>회차</th><th>마감</th><th class="num">장부의 내 금액</th><th>내 금액</th><th>예치금</th></tr></thead>
+      <thead><tr><th>회차</th><th>마감</th><th class="num">장부의 내 금액</th><th class="c">일치</th><th class="c">예치금</th></tr></thead>
       <tbody>${s.checked.slice(-6).reverse().map((c) => `
         <tr data-epoch="${c.epoch}" class="${c.epoch === sel?.epoch ? "on" : ""}" tabindex="0">
           <td>${c.epoch}</td><td>${time(c.closedAt)}</td>
           <td class="num">${c.amount === null ? "–" : won(c.amount)}</td>
-          <td>${cell(c.mine && !mineBad(c), "내 금액")}</td><td>${cell(c.custody.ok, "예치금")}</td>
+          <td class="c">${cell(c.mine && !mineBad(c), "영수증과 일치")}</td><td class="c">${cell(c.custody.ok, "예치금 충분")}</td>
         </tr>`).join("")}</tbody>
     </table>
     ${sel ? detail(sel) : ""}

@@ -48,6 +48,7 @@ table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 th { text-align: left; font-weight: 500; color: var(--quiet); padding: 6px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 td { padding: 8px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+.c { text-align: center; }
 .epochs tbody tr { cursor: pointer; }
 .epochs tr.on td { background: var(--desk); }
 .mark { font-weight: 700; } .mark.ok { color: var(--ok); } .mark.bad { color: var(--bad); } .mark.none { color: var(--quiet); }

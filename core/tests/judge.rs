@@ -70,6 +70,7 @@ fn lowered_amount_blames_pg() {
     let h = rs[1].receipt.hash();
     let v = check(&case(rs, 1, 2, h, 100), Outcome::PgFault, "AMOUNT_MISMATCH");
     assert_eq!(v.shortfall, Some(2999));
+    assert_eq!(v.reason, "영수증으로는 3,000원인데 장부에는 1원");
 }
 #[test]
 fn negative_balance_means_zero_liability() {

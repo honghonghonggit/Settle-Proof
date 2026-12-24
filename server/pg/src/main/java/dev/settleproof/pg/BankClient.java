@@ -79,7 +79,9 @@ public class BankClient {
                 .header("X-Signature", key.sign(BankApi.signed(path, body)))
                 .body(body.getBytes(StandardCharsets.UTF_8)).retrieve()
                 .onStatus(HttpStatusCode::isError, (q, r) -> {
-                    throw new ApiException(502, "BANK_REJECTED", new String(r.getBody().readAllBytes(), StandardCharsets.UTF_8));
+                    String text = new String(r.getBody().readAllBytes(), StandardCharsets.UTF_8);
+                    String why = text.startsWith("{") ? json.readTree(text).path("message").asString(text) : text;
+                    throw new ApiException(502, "BANK_REJECTED", "은행이 거절함: " + why);
                 })
                 .body(type);
     }

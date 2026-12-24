@@ -48,6 +48,19 @@ fn verdict(outcome: Outcome, code: &'static str, reason: impl Into<String>) -> V
     Verdict { outcome, code, reason: reason.into(), shortfall: None }
 }
 
+/// 1234567 -> "1,234,567원"
+fn won(n: impl ToString) -> String {
+    let s = n.to_string();
+    let mut out = String::new();
+    for (i, c) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    out + "원"
+}
+
 pub fn judge(case: &Case) -> Verdict {
     use Outcome::*;
     if !verify_sig(&case.pg_key, &root_canonical(&case.pg, &case.root), &case.root_sig) {
@@ -105,14 +118,18 @@ pub fn judge(case: &Case) -> Verdict {
     if proof.seq < last.seq {
         return Verdict {
             shortfall: Some(short),
-            ..verdict(PgFault, "MISSING_TRADES", format!("마감 전에 발급된 {}~{}번 거래가 장부에 없음", proof.seq + 1, last.seq))
+            ..verdict(PgFault, "MISSING_TRADES", {
+                let from = proof.seq + 1;
+                let which = if from == last.seq { format!("{from}번") } else { format!("{from}~{}번", last.seq) };
+                format!("마감 전에 발급된 {which} 거래가 장부에 없음")
+            })
         };
     }
     if proof.head != last.hash() || short != 0 {
         return Verdict {
             shortfall: Some(short),
-            ..verdict(PgFault, "AMOUNT_MISMATCH", format!("영수증으로는 {owed}원인데 장부에는 {}원", proof.amount))
+            ..verdict(PgFault, "AMOUNT_MISMATCH", format!("영수증으로는 {}인데 장부에는 {}", won(owed), won(proof.amount)))
         };
     }
-    verdict(Consistent, "OK", format!("{}번 거래까지 {}원이 장부에 들어 있음", proof.seq, proof.amount))
+    verdict(Consistent, "OK", format!("{}번 거래까지 {}이 장부에 들어 있음", proof.seq, won(proof.amount)))
 }

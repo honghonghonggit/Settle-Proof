@@ -47,7 +47,8 @@ launch verifier env PROVER_KEY_FILE=run/verifier.key PROVER_ADDR=127.0.0.1:8471 
 launch bank env BANK_KEY_FILE=run/bank.key java -jar server/bank/target/bank-0.1.0-SNAPSHOT.jar
 wait_for_port 8461
 launch pg env PG_KEY_FILE=run/pg.key java -jar server/pg/target/pg-0.1.0-SNAPSHOT.jar --spring.profiles.active=demo
-wait_for http://localhost:8460/demo/state
+# 첫 실행이면 가맹점을 만들고 첫 회차를 마감할 때까지 기다린다.
+for _ in $(seq 1 120); do curl -fsS http://localhost:8460/demo/state 2>/dev/null | grep -q '"epoch":1' && break; sleep 0.5; done
 launch web node web/node_modules/vite/bin/vite.js preview web
 wait_for http://localhost:5173/
 echo "화면: http://localhost:5173"
