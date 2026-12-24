@@ -63,11 +63,10 @@ parts["detect"] = table(
     [[POL[p], pct(o)] + [pct(D[p, False, o, k]["detectionRate"], 1) for k in (1, 10, 100)] + [pct(D[p, True, o, 10]["detectionRate"], 1)]
      for p in POL for o in (0.01, 0.05)])
 CHK = {"announcedInstant": "예고된 시각의 잔액", "randomInstant": "예고 없는 시각의 잔액", "periodMinimum": "구간 최저 잔액", "excludeReturned": "되돌린 돈 제외(채택)"}
-H = {r["check"]: r["falseAlarmShare"] for r in window["data"]["honest"]}
-W = {(r["check"], r["intervalMin"]): r for r in window["data"]["rows"]}
+W = {(r["world"], r["check"], r["intervalMin"]): r for r in window["data"]["rows"]}
 parts["window"] = table(
-    ["확인 방식", "하루 1회 확인 때 들킬 확률", "1시간마다", "정직한 PG에 잘못 울린 날"],
-    [[CHK[c], pct(W[c, 1440]["caught"]), pct(W[c, 60]["caught"]), pct(H[c], 1) if c in H else "재지 않음"] for c in CHK])
+    ["확인 방식", "자기 계좌로 빼고 채우기: 들킬 확률", "유령 가맹점으로 위장: 들킬 확률", "정직한 PG에 잘못 울린 날"],
+    [[CHK[c]] + [f"{pct(W[w, c, 1440][k], 1)} / {pct(W[w, c, 60][k], 1)}" for w, k in (("refill", "caught"), ("disguised", "caught"), ("honest", "alarmDays"))] for c in CHK])
 parts["proof"] = table(
     ["판매자 수", "증명 만들기", "브라우저 밖 검증", "증명 크기", "예치 증명 만들기", "예치 증명 검증"],
     [[f"{r['sellers']:,}", f"{r['proveMs']:.0f}ms", f"{r['verifyMs']:.1f}ms", f"{r['proofBytes']:,}바이트", f"{r['solvencyProveMs']:.1f}ms", f"{r['solvencyVerifyMs']:.1f}ms"]
@@ -97,7 +96,7 @@ fields = dict(
     groupAcc=pct(q("group")["balancedAccuracy"]), groupCost=pct(q("group")["refreshedShare"]),
     group50Acc=pct(q("group+50%")["balancedAccuracy"]), group50Cost=pct(q("group+50%")["refreshedShare"]),
     mixGroupCost=pct(L["mixed", "group", SYB[-1]]["refreshedShare"]),
-    minAlarm=pct(H["periodMinimum"]), sellersD=f"{detect['data']['sellers']:,}", trialsD=f"{detect['data']['trials']:,}",
+    minAlarm=pct(W["honest", "periodMinimum", 1440]["alarmDays"], 1), windowTrials=f"{window['data']['trials']:,}", sellersD=f"{detect['data']['sellers']:,}", trialsD=f"{detect['data']['trials']:,}",
     never=pct(detect["data"]["neverOpen"]),
     fixedSmart=pct(D["fixedPeople", True, 0.01, 10]["detectionRate"]), catchSmart=pct(D["catchUp", True, 0.01, 10]["detectionRate"]),
     todaySmart=pct(D["todayOnly", True, 0.01, 10]["detectionRate"]),

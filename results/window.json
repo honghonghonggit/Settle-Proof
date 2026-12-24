@@ -1,108 +1,201 @@
 {
   "data": {
     "days": 30,
-    "honest": [
-      {
-        "check": "announcedInstant",
-        "days": 150000,
-        "falseAlarmShare": 0.0
-      },
-      {
-        "check": "periodMinimum",
-        "days": 150000,
-        "falseAlarmShare": 1.0
-      },
-      {
-        "check": "excludeReturned",
-        "days": 150000,
-        "falseAlarmShare": 0.0
-      }
-    ],
     "leadMinutes": 5,
+    "mistakeRate": 0.05,
+    "ownRate": 0.3333333333333333,
     "rows": [
       {
+        "alarmDays": 0.0,
         "caught": 0.0,
         "check": "announcedInstant",
         "intervalMin": 1440,
-        "missingShare": 0.9923611111111111,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
-        "caught": 1.0,
+        "alarmDays": 0.0,
+        "caught": 0.0,
         "check": "randomInstant",
         "intervalMin": 1440,
-        "missingShare": 0.9923611111111111,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
+        "alarmDays": 0.9956066666666666,
         "caught": 1.0,
         "check": "periodMinimum",
         "intervalMin": 1440,
-        "missingShare": 0.9923611111111111,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
-        "caught": 1.0,
+        "alarmDays": 0.0,
+        "caught": 0.0,
         "check": "excludeReturned",
         "intervalMin": 1440,
-        "missingShare": 0.9923611111111111,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
+        "alarmDays": 0.0,
         "caught": 0.0,
         "check": "announcedInstant",
         "intervalMin": 60,
-        "missingShare": 0.8166666666666667,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
-        "caught": 1.0,
+        "alarmDays": 0.0,
+        "caught": 0.0,
         "check": "randomInstant",
         "intervalMin": 60,
-        "missingShare": 0.8166666666666667,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
-        "caught": 1.0,
+        "alarmDays": 0.3053666666666667,
+        "caught": 0.9394,
         "check": "periodMinimum",
         "intervalMin": 60,
-        "missingShare": 0.8166666666666667,
-        "standardError": 0.0
+        "standardError": 0.0033742448043969776,
+        "world": "honest"
       },
       {
-        "caught": 1.0,
+        "alarmDays": 0.0,
+        "caught": 0.0,
         "check": "excludeReturned",
         "intervalMin": 60,
-        "missingShare": 0.8166666666666667,
-        "standardError": 0.0
+        "standardError": 0.0,
+        "world": "honest"
       },
       {
+        "alarmDays": 0.0,
         "caught": 0.0,
         "check": "announcedInstant",
-        "intervalMin": 10,
-        "missingShare": 0.0,
-        "standardError": 0.0
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "refill"
       },
       {
-        "caught": 0.0,
+        "alarmDays": 0.99292,
+        "caught": 1.0,
         "check": "randomInstant",
-        "intervalMin": 10,
-        "missingShare": 0.0,
-        "standardError": 0.0
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "refill"
       },
       {
-        "caught": 0.0,
+        "alarmDays": 1.0,
+        "caught": 1.0,
         "check": "periodMinimum",
-        "intervalMin": 10,
-        "missingShare": 0.0,
-        "standardError": 0.0
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "refill"
       },
       {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "excludeReturned",
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "refill"
+      },
+      {
+        "alarmDays": 0.0,
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "refill"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "randomInstant",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "refill"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "periodMinimum",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "refill"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "excludeReturned",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "refill"
+      },
+      {
+        "alarmDays": 0.0,
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 0.99292,
+        "caught": 1.0,
+        "check": "randomInstant",
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "periodMinimum",
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 0.0,
         "caught": 0.0,
         "check": "excludeReturned",
-        "intervalMin": 10,
-        "missingShare": 0.0,
-        "standardError": 0.0
+        "intervalMin": 1440,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 0.0,
+        "caught": 0.0,
+        "check": "announcedInstant",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "randomInstant",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 1.0,
+        "caught": 1.0,
+        "check": "periodMinimum",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "disguised"
+      },
+      {
+        "alarmDays": 0.0,
+        "caught": 0.0,
+        "check": "excludeReturned",
+        "intervalMin": 60,
+        "standardError": 0.0,
+        "world": "disguised"
       }
     ],
     "trials": 5000

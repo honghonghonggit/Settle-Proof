@@ -5,7 +5,7 @@ const out = process.argv[2];
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 2 });
   let n = 0;
   const idle = () => page.waitForFunction(() => document.querySelector("[data-act]") && !document.querySelector("[data-act]:disabled"));
   const shot = async (caption) => {
@@ -14,7 +14,7 @@ const out = process.argv[2];
       const d = document.createElement("div");
       d.id = "cap";
       d.textContent = c;
-      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;padding:18px 40px;background:#17324d;color:#fff;font-size:24px;font-weight:600;text-align:center;word-break:keep-all";
+      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;padding:18px 40px;background:#14202e;color:#fff;font-size:24px;font-weight:600;text-align:center;word-break:keep-all";
       document.body.append(d);
       document.body.style.paddingBottom = "90px";
       if (scrollY > 0) scrollTo(0, document.body.scrollHeight);
@@ -32,7 +32,7 @@ const out = process.argv[2];
   };
   await page.goto("http://localhost:5173/");
   await idle();
-  await shot("왼쪽은 판매자 화면, 오른쪽은 결제대행사가 하는 일이에요.");
+  await shot("왼쪽은 결제대행사가 하는 일, 오른쪽은 판매자가 보는 화면이에요.");
   await act("day", "가맹점 203곳이 하루 장사를 해요.", "영수증이 바로 판매자에게 쌓여요. 장부는 아직 마감 전이에요.");
   await act("close", "장부를 마감해요.", "판매자 브라우저가 증명을 직접 계산해 확인했어요.");
   await act("hide", "이번에는 새 거래를 몰래 빼고 마감해요.", "빠진 금액까지 바로 드러나요.");
