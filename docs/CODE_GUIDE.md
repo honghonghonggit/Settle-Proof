@@ -77,6 +77,6 @@
 |---|---|
 | `cargo test --release -p settle-core` | 증명 위조 11가지, 음수 숨기기, 판정 10가지 상황, 배분 합계(무작위 300번) |
 | `cd server` 뒤 `mvn test` | 은행 확인서, 영수증 연결, 거래와 마감의 동시 실행, 마감 중 중단 뒤 이어하기 |
-| `node scripts/e2e.cjs` | 화면에서 부정행위 5가지를 저지르고 판매자 화면이 알아내는지 |
+| `node scripts/e2e.cjs` | 화면에서 부정행위 5가지를 저지르고 가게 앱이 알아내는지 |
 
 `core/tests/vectors.json`은 Rust와 Java가 같은 문자열에 서명하는지 확인하는 공통 예제다. 서명 형식을 바꾸면 두 쪽 시험이 함께 깨진다.
