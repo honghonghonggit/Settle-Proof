@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v wasm-bindgen >/dev/null || { echo "wasm-bindgen이 필요함: cargo install wasm-bindgen-cli --version 0.2.130"; exit 1; }
 cargo build --release -p settle-prover
-RUSTFLAGS="" cargo build --release -p settle-wasm --target wasm32-unknown-unknown
+cargo build --release -p settle-wasm --target wasm32-unknown-unknown
 wasm-bindgen --target web --out-dir web/src/wasm target/wasm32-unknown-unknown/release/settle_wasm.wasm
 (cd web && npm ci --silent && npm run build)
 (cd server && mvn -q -DskipTests package)

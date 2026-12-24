@@ -1,0 +1,45 @@
+{
+  "custody": {
+    "at": 5,
+    "balance": 900,
+    "bank": "bank-demo",
+    "epoch": 7,
+    "pg": "pg-demo",
+    "returned": 100,
+    "rootHash": "0202020202020202020202020202020202020202020202020202020202020202"
+  },
+  "custodyCanonical": "settle-proof/custody/v1|bank-demo|pg-demo|7|0202020202020202020202020202020202020202020202020202020202020202|900|100|5",
+  "publicKey": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
+  "receipt": {
+    "amount": -1500,
+    "at": 1790000000123,
+    "balance": 23500,
+    "kind": "REFUND",
+    "pg": "pg-demo",
+    "prev": "abababababababababababababababababababababababababababababababab",
+    "reference": "order-9",
+    "seller": "가게-1",
+    "seq": 3
+  },
+  "receiptCanonical": "settle-proof/receipt/v1|pg-demo|가게-1|3|REFUND|-1500|23500|1790000000123|order-9|abababababababababababababababababababababababababababababababab",
+  "receiptHash": "1812e99a872094cc87c36c9396b9e1e020578e7a97ce0a7c9489cb46f60a71e7",
+  "receiptSig": "005fddef93086e5fa23b5a8ef0b41474dbd178b3247c929d42ca4e9c9522a0b4e6c477e4105fd38810cfd952898b21925e2760e671a852298616c484f7021500",
+  "root": {
+    "closedAt": 1790000000999,
+    "commitment": "0101010101010101010101010101010101010101010101010101010101010101",
+    "epoch": 7,
+    "hash": "0202020202020202020202020202020202020202020202020202020202020202",
+    "height": 16,
+    "maskLevel": 8
+  },
+  "rootCanonical": "settle-proof/root/v1|pg-demo|7|1790000000999|16|8|0101010101010101010101010101010101010101010101010101010101010101|0202020202020202020202020202020202020202020202020202020202020202",
+  "rootNoMask": {
+    "closedAt": 1790000000999,
+    "commitment": "0101010101010101010101010101010101010101010101010101010101010101",
+    "epoch": 7,
+    "hash": "0202020202020202020202020202020202020202020202020202020202020202",
+    "height": 16,
+    "maskLevel": null
+  },
+  "rootNoMaskCanonical": "settle-proof/root/v1|pg-demo|7|1790000000999|16|-|0101010101010101010101010101010101010101010101010101010101010101|0202020202020202020202020202020202020202020202020202020202020202"
+}

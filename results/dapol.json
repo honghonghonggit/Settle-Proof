@@ -1,0 +1,40 @@
+{
+  "build": [
+    {
+      "dapolSec": 0.262230284,
+      "height": 16,
+      "oursSec": 0.122911342,
+      "sellers": 4096
+    },
+    {
+      "dapolSec": 1.044309216,
+      "height": 18,
+      "oursSec": 0.48595287,
+      "sellers": 16384
+    },
+    {
+      "dapolSec": 9.306641354,
+      "height": 21,
+      "oursSec": 5.801422109,
+      "sellers": 131072
+    }
+  ],
+  "experiment": "dapol",
+  "proof": {
+    "dapol": {
+      "bytes": 2837,
+      "proveMs": 163.17874700000002,
+      "verifyMs": 30.543867
+    },
+    "height": 16,
+    "ours": {
+      "bytes": 2089,
+      "proveMs": 119.93242,
+      "verifyMs": 9.815533
+    },
+    "samples": 30,
+    "sellers": 4096
+  },
+  "threads": 4,
+  "version": "0.4.0"
+}

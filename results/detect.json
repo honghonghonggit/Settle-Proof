@@ -1,0 +1,304 @@
+{
+  "data": {
+    "afterEpochs": 30,
+    "neverOpen": 0.3,
+    "rows": [
+      {
+        "detectionRate": 0.0095,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.0015337657904647632
+      },
+      {
+        "detectionRate": 0.095,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.004636135243928935
+      },
+      {
+        "detectionRate": 0.64675,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.007557520054554933
+      },
+      {
+        "detectionRate": 0.05375,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.00356584272998684
+      },
+      {
+        "detectionRate": 0.40625,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.007765483524868236
+      },
+      {
+        "detectionRate": 0.9945,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "fixedPeople",
+        "standardError": 0.0011693748329770005
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.0,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "fixedPeople",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.013,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.0017910192628779846
+      },
+      {
+        "detectionRate": 0.1,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.004743416490252569
+      },
+      {
+        "detectionRate": 0.64175,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.007581341198956817
+      },
+      {
+        "detectionRate": 0.052,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.003510555511596419
+      },
+      {
+        "detectionRate": 0.401,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.0077491773756960805
+      },
+      {
+        "detectionRate": 0.9935,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "todayOnly",
+        "standardError": 0.0012706051707749293
+      },
+      {
+        "detectionRate": 0.0115,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.001685804703991539
+      },
+      {
+        "detectionRate": 0.0925,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.004581041093463363
+      },
+      {
+        "detectionRate": 0.599,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.0077491773756960805
+      },
+      {
+        "detectionRate": 0.01625,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.0019991209005460375
+      },
+      {
+        "detectionRate": 0.13075,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.005330441761711688
+      },
+      {
+        "detectionRate": 0.7715,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "todayOnly",
+        "standardError": 0.006638669859241384
+      },
+      {
+        "detectionRate": 0.258,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.0069180199479330785
+      },
+      {
+        "detectionRate": 0.94575,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.0035814430576235614
+      },
+      {
+        "detectionRate": 1.0,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.64725,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.007555088310205248
+      },
+      {
+        "detectionRate": 1.0,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 1.0,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": false,
+        "policy": "catchUp",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.22775,
+        "omitted": 1,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.006630986681859646
+      },
+      {
+        "detectionRate": 0.90875,
+        "omitted": 10,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.004553115348308234
+      },
+      {
+        "detectionRate": 1.0,
+        "omitted": 100,
+        "openRate": 0.01,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.0
+      },
+      {
+        "detectionRate": 0.1795,
+        "omitted": 1,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.006067943432498361
+      },
+      {
+        "detectionRate": 0.864,
+        "omitted": 10,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.005419963099505383
+      },
+      {
+        "detectionRate": 1.0,
+        "omitted": 100,
+        "openRate": 0.05,
+        "pgPicksQuietSellers": true,
+        "policy": "catchUp",
+        "standardError": 0.0
+      }
+    ],
+    "sellers": 10000,
+    "trials": 4000,
+    "watchEpochs": 30
+  },
+  "experiment": "detect",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+    "threads": 4
+  }
+}
