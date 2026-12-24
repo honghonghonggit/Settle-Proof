@@ -199,6 +199,32 @@ fn opening_matches_root_and_detects_edits() {
     }
 }
 
+/// 버린 회차를 되살리면 공개했던 루트와 증명 내용이 그대로 나와야 한다.
+#[test]
+fn dropped_epoch_is_revived_identically() {
+    let mut t = tree(Scheme::Rebuild, 50);
+    t.close(2, 2000, vec![e(3, 5, 2), e(60, 9, 1)]).unwrap();
+    t.close(3, 3000, vec![e(3, 6, 3), e(70, 1, 1)]).unwrap();
+    let before = t.prove(2, "s3").unwrap();
+    let root = t.snapshot(2).unwrap().root.clone();
+    t.keep_last(1);
+    assert!(matches!(t.prove(2, "s3"), Err(TreeError::UnknownEpoch(2))));
+    let snap = t.revive(2).unwrap();
+    t.restore(snap, 2);
+    let after = t.prove(2, "s3").unwrap();
+    assert_eq!(t.snapshot(2).unwrap().root, root);
+    assert_eq!((after.amount, after.position, after.salt), (5, before.position, before.salt));
+    verify_inclusion(&root, &after).unwrap();
+    assert!(matches!(t.prove(2, "s70"), Err(TreeError::UnknownSeller(_))));
+    let one = t.revive(1).unwrap();
+    t.restore(one, 2);
+    assert!(t.snapshot(1).is_ok() && t.snapshot(2).is_err() && t.snapshot(3).is_ok());
+
+    let mut naive = tree(Scheme::Naive, 10);
+    naive.close(2, 2000, vec![]).unwrap();
+    assert!(matches!(naive.revive(1), Err(TreeError::UnknownEpoch(1))));
+}
+
 #[test]
 fn commitment_is_canonical_point() {
     let t = tree(Scheme::Naive, 3);

@@ -15,7 +15,29 @@ use settle_core::tree::{Config, Entry, Scheme, Tree, TreeError, UpdateStats};
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
 
-type Shared = Arc<RwLock<Tree>>;
+type Shared = Arc<App>;
+
+struct App {
+    tree: RwLock<Tree>,
+    /// 메모리에 둘 회차 수. rebuild는 회차마다 트리 전체가 새것이라 모두 두면 메모리가 계속 는다.
+    keep: usize,
+}
+
+impl App {
+    /// 버린 회차면 되살린 뒤 일한다. 되살리는 동안에는 새 마감만 기다리고 다른 증명은 계속 나간다.
+    fn with_epoch<T>(&self, epoch: u64, f: impl Fn(&Tree) -> Result<T, ApiError>) -> Result<T, ApiError> {
+        let snap = {
+            let tree = self.tree.read().unwrap();
+            if tree.snapshot(epoch).is_ok() {
+                return f(&tree);
+            }
+            tree.revive(epoch)?
+        };
+        let mut tree = self.tree.write().unwrap();
+        tree.restore(snap, self.keep);
+        f(&tree)
+    }
+}
 
 struct ApiError(StatusCode, String);
 impl IntoResponse for ApiError {
@@ -59,8 +81,11 @@ struct CloseRes {
 async fn close(State(t): State<Shared>, Json(q): Json<CloseReq>) -> Result<Json<CloseRes>, ApiError> {
     heavy(move || {
         let start = Instant::now();
-        let mut tree = t.write().unwrap();
+        let mut tree = t.tree.write().unwrap();
         let (root, stats) = tree.close(q.epoch, q.closed_at, q.entries)?;
+        if tree.can_revive() {
+            tree.keep_last(t.keep);
+        }
         let total = tree.snapshot(q.epoch)?.node.v;
         Ok(Json(CloseRes { root, total, stats, millis: start.elapsed().as_millis() }))
     })
@@ -68,15 +93,19 @@ async fn close(State(t): State<Shared>, Json(q): Json<CloseReq>) -> Result<Json<
 }
 
 async fn latest(State(t): State<Shared>) -> Json<serde_json::Value> {
-    let tree = t.read().unwrap();
+    let tree = t.tree.read().unwrap();
     Json(serde_json::json!({ "epoch": tree.latest().map(|s| s.root.epoch), "sellers": tree.len() }))
 }
 
 /// 마감은 끝났는데 응답을 받지 못한 장부가 결과를 다시 물을 때 쓴다.
 async fn root(State(t): State<Shared>, Path(epoch): Path<u64>) -> Result<Json<serde_json::Value>, ApiError> {
-    let tree = t.read().unwrap();
-    let s = tree.snapshot(epoch)?;
-    Ok(Json(serde_json::json!({ "root": s.root, "total": s.node.v })))
+    heavy(move || {
+        t.with_epoch(epoch, |tree| {
+            let s = tree.snapshot(epoch)?;
+            Ok(Json(serde_json::json!({ "root": s.root, "total": s.node.v })))
+        })
+    })
+    .await
 }
 
 #[derive(Deserialize)]
@@ -86,8 +115,7 @@ struct SellerQ {
 
 async fn proof(State(t): State<Shared>, Path(epoch): Path<u64>, Query(q): Query<SellerQ>) -> Result<Response, ApiError> {
     heavy(move || {
-        let p = t.read().unwrap().prove(epoch, &q.seller)?;
-        Ok(Json(p).into_response())
+        t.with_epoch(epoch, |tree| Ok(Json(tree.prove(epoch, &q.seller)?).into_response()))
     })
     .await
 }
@@ -100,19 +128,19 @@ struct SolvencyQ {
 
 async fn solvency(State(t): State<Shared>, Path(epoch): Path<u64>, Query(q): Query<SolvencyQ>) -> Result<Response, ApiError> {
     heavy(move || {
-        let tree = t.read().unwrap();
-        let s = tree.snapshot(epoch)?;
-        prove_solvency(&s.root, s.node.v, &s.node.r, q.custody, q.ratio)
-            .map(|p| Json(p).into_response())
-            .ok_or_else(|| ApiError(StatusCode::CONFLICT, "예치금이 의무 비율보다 적어 증명을 만들 수 없음".into()))
+        t.with_epoch(epoch, |tree| {
+            let s = tree.snapshot(epoch)?;
+            prove_solvency(&s.root, s.node.v, &s.node.r, q.custody, q.ratio)
+                .map(|p| Json(p).into_response())
+                .ok_or_else(|| ApiError(StatusCode::CONFLICT, "예치금이 의무 비율보다 적어 증명을 만들 수 없음".into()))
+        })
     })
     .await
 }
 
 async fn opening(State(t): State<Shared>, Path(epoch): Path<u64>) -> Result<Json<Vec<Item>>, ApiError> {
     heavy(move || {
-        let tree = t.read().unwrap();
-        Ok(Json(open_all(&tree, tree.snapshot(epoch)?)))
+        t.with_epoch(epoch, |tree| Ok(Json(open_all(tree, tree.snapshot(epoch)?))))
     })
     .await
 }
@@ -182,7 +210,10 @@ async fn main() {
         .route("/epochs/{epoch}/opening", get(opening))
         .route("/liquidate", post(liquidate))
         .layer(DefaultBodyLimit::max(1 << 30))
-        .with_state(Arc::new(RwLock::new(Tree::new(cfg, key))));
+        .with_state(Arc::new(App {
+            tree: RwLock::new(Tree::new(cfg, key)),
+            keep: env("KEEP_EPOCHS", "8").parse::<usize>().expect("KEEP_EPOCHS").max(1),
+        }));
     let addr = env("PROVER_ADDR", "127.0.0.1:8470");
     let l = tokio::net::TcpListener::bind(&addr).await.expect("포트 열기");
     println!("증명 서버 {addr} {cfg:?}");

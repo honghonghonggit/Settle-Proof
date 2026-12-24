@@ -161,6 +161,20 @@ pub struct UpdateStats {
     pub new_nodes: usize,
 }
 
+/// 회차마다 바뀐 내용. 노드(판매자당 수 KB) 대신 이것(바뀐 판매자당 수십 바이트)만 남기면
+/// 오래된 회차를 버려도 필요할 때 되살릴 수 있다.
+struct Change {
+    index: u32,
+    amount: u64,
+    seq: u64,
+    head: B32,
+}
+
+struct LogEntry {
+    root: Root,
+    changes: Vec<Change>,
+}
+
 pub struct Tree {
     cfg: Config,
     key: B32,
@@ -168,8 +182,58 @@ pub struct Tree {
     index: HashMap<String, u32>,
     positions: Arc<Vec<u64>>,
     /// 묶음별 (자리, 판매자 번호), 자리 순.
-    groups: Vec<Vec<(u64, u32)>>,
+    groups: Groups,
     snapshots: BTreeMap<u64, Snapshot>,
+    log: BTreeMap<u64, LogEntry>,
+}
+
+type Groups = Vec<Vec<(u64, u32)>>;
+
+/// 판매자마다 자리를 정한다. 묶음에 고르게 나눠 담아 한 묶음에 혼자 남는 판매자가 없게 한다.
+fn place(cfg: Config, key: &B32, groups: &mut Groups, old: &[u64], from: usize, n: usize, era: u64) -> Result<Vec<u64>, TreeError> {
+    let g = cfg.group_level;
+    let count = groups.len();
+    let cap = 1usize << g;
+    if from == 0 {
+        groups.iter_mut().for_each(|v| v.clear());
+    }
+    let (_, seed) = derive(key, TAG_PLACE, era, 0, 0);
+    let mut order: Vec<u32> = (0..count as u32).collect();
+    order.shuffle(&mut ChaCha20Rng::from_seed(seed));
+    if n.div_ceil(count) > cap {
+        return Err(TreeError::Full(cap));
+    }
+    let mut by_group: Vec<Vec<u32>> = vec![vec![]; count];
+    for i in from..n {
+        by_group[order[i % count] as usize].push(i as u32);
+    }
+    let placed: Vec<(u64, u32)> = groups
+        .par_iter_mut()
+        .zip(by_group.par_iter())
+        .enumerate()
+        .flat_map_iter(|(gi, (group, add))| {
+            let mut out = vec![];
+            if !add.is_empty() {
+                let (_, seed) = derive(key, TAG_SLOT, era, gi as u64, 0);
+                let mut slots: Vec<u32> = (0..cap as u32).collect();
+                slots.shuffle(&mut ChaCha20Rng::from_seed(seed));
+                let used = group.len();
+                for (k, i) in add.iter().enumerate() {
+                    let pos = ((gi as u64) << g) | slots[used + k] as u64;
+                    out.push((pos, *i));
+                }
+                group.extend_from_slice(&out);
+                group.sort_unstable();
+            }
+            out
+        })
+        .collect();
+    let mut pos = if from == 0 { vec![] } else { old.to_vec() };
+    pos.resize(n, 0);
+    for (p, i) in placed {
+        pos[i as usize] = p;
+    }
+    Ok(pos)
 }
 
 /// 재귀에서 두루 쓰는 읽기 전용 값.
@@ -270,6 +334,7 @@ impl Tree {
             positions: Arc::new(vec![]),
             groups: vec![vec![]; 1 << (cfg.height - cfg.group_level)],
             snapshots: BTreeMap::new(),
+            log: BTreeMap::new(),
         }
     }
 
@@ -295,62 +360,52 @@ impl Tree {
         let s = self.snapshot(epoch)?;
         s.positions.get(i as usize).copied().ok_or_else(|| TreeError::UnknownSeller(i.to_string()))
     }
+    pub fn can_revive(&self) -> bool {
+        self.cfg.scheme == Scheme::Rebuild
+    }
+
+    /// 버린 회차를 다시 만든다. rebuild는 그 회차의 장부와 비밀키만 있으면 똑같은 트리가 나온다.
+    /// 다른 방식은 노드마다 마지막으로 바뀐 회차가 달라 이렇게 되살릴 수 없다.
+    pub fn revive(&self, epoch: u64) -> Result<Snapshot, TreeError> {
+        let target = self.log.get(&epoch).ok_or(TreeError::UnknownEpoch(epoch))?;
+        if !self.can_revive() {
+            return Err(TreeError::UnknownEpoch(epoch));
+        }
+        let mut sellers: Vec<Seller> = vec![];
+        for (_, l) in self.log.range(..=epoch) {
+            for c in &l.changes {
+                let name = &self.sellers[c.index as usize].entry.seller;
+                let entry = Entry { seller: name.clone(), amount: c.amount, seq: c.seq, head: c.head };
+                // 새 판매자는 번호 순서대로 들어오므로 항상 맨 뒤에 붙는다.
+                match sellers.get_mut(c.index as usize) {
+                    Some(s) => s.entry = entry,
+                    None => sellers.push(Seller { entry }),
+                }
+            }
+        }
+        let mut groups: Groups = vec![vec![]; self.groups.len()];
+        let positions = place(self.cfg, &self.key, &mut groups, &[], 0, sellers.len(), epoch)?;
+        let ctx = Ctx { cfg: self.cfg, key: &self.key, epoch, sellers: &sellers, groups: &groups };
+        let (node, _) = ctx.build();
+        assert!(node.c == target.root.commitment && node.h == target.root.hash, "되살린 회차가 공개한 루트와 다름");
+        Ok(Snapshot { root: target.root.clone(), node, positions: Arc::new(positions) })
+    }
+
+    /// 되살린 회차를 넣는다. 모두 keep개를 넘으면 방금 넣은 것과 최신 회차를 뺀 가장 오래된 것부터 버린다.
+    pub fn restore(&mut self, snap: Snapshot, keep: usize) {
+        let epoch = snap.root.epoch;
+        self.snapshots.insert(epoch, snap);
+        while self.snapshots.len() > keep.max(2) {
+            let old = *self.snapshots.keys().find(|e| **e != epoch).unwrap();
+            self.snapshots.remove(&old);
+        }
+    }
+
     /// 오래된 회차를 버린다. 다른 회차와 공유하는 노드는 남는다.
     pub fn keep_last(&mut self, n: usize) {
         while self.snapshots.len() > n {
             self.snapshots.pop_first();
         }
-    }
-
-    /// 판매자마다 자리를 정한다. 묶음에 고르게 나눠 담아 한 묶음에 혼자 남는 판매자가 없게 한다.
-    fn place(&mut self, from: usize, era: u64) -> Result<(), TreeError> {
-        let g = self.cfg.group_level;
-        let count = self.groups.len();
-        let cap = 1usize << g;
-        if from == 0 {
-            self.groups.iter_mut().for_each(|v| v.clear());
-        }
-        let (_, seed) = derive(&self.key, TAG_PLACE, era, 0, 0);
-        let mut order: Vec<u32> = (0..count as u32).collect();
-        order.shuffle(&mut ChaCha20Rng::from_seed(seed));
-        let n = self.sellers.len();
-        if n.div_ceil(count) > cap {
-            return Err(TreeError::Full(cap));
-        }
-        let mut by_group: Vec<Vec<u32>> = vec![vec![]; count];
-        for i in from..n {
-            by_group[order[i % count] as usize].push(i as u32);
-        }
-        let key = self.key;
-        let placed: Vec<(u64, u32)> = self
-            .groups
-            .par_iter_mut()
-            .zip(by_group.par_iter())
-            .enumerate()
-            .flat_map_iter(|(gi, (group, add))| {
-                let mut out = vec![];
-                if !add.is_empty() {
-                    let (_, seed) = derive(&key, TAG_SLOT, era, gi as u64, 0);
-                    let mut slots: Vec<u32> = (0..cap as u32).collect();
-                    slots.shuffle(&mut ChaCha20Rng::from_seed(seed));
-                    let used = group.len();
-                    for (k, i) in add.iter().enumerate() {
-                        let pos = ((gi as u64) << g) | slots[used + k] as u64;
-                        out.push((pos, *i));
-                    }
-                    group.extend_from_slice(&out);
-                    group.sort_unstable();
-                }
-                out
-            })
-            .collect();
-        let mut pos = if from == 0 { vec![] } else { (*self.positions).clone() };
-        pos.resize(n, 0);
-        for (p, i) in placed {
-            pos[i as usize] = p;
-        }
-        self.positions = Arc::new(pos);
-        Ok(())
     }
 
     /// 회차를 하나 닫는다. entries에는 지난 회차 뒤로 바뀐 판매자와 새 판매자만 넣는다.
@@ -393,16 +448,16 @@ impl Tree {
         }
         let n_changed = changed.len();
         let rebuild = self.cfg.scheme == Scheme::Rebuild;
+        let n = self.sellers.len();
         if rebuild {
-            self.place(0, epoch)?;
-        } else if self.sellers.len() > before {
-            self.place(before, 0)?;
+            self.positions = Arc::new(place(self.cfg, &self.key, &mut self.groups, &[], 0, n, epoch)?);
+        } else if n > before {
+            self.positions = Arc::new(place(self.cfg, &self.key, &mut self.groups, &self.positions, before, n, 0)?);
         }
 
         let prev = self.latest().map(|s| s.node.clone());
         let mut rng = ChaCha20Rng::from_seed(derive(&self.key, TAG_COVER, epoch, 0, 0).1);
         let ctx = Ctx { cfg: self.cfg, key: &self.key, epoch, sellers: &self.sellers, groups: &self.groups };
-        let n = self.sellers.len();
         let g = self.cfg.group_level;
 
         let (refreshed, (node, new_nodes)) = match (prev, self.cfg.scheme) {
@@ -446,6 +501,14 @@ impl Tree {
             commitment: node.c,
             hash: node.h,
         };
+        let changes = changed
+            .iter()
+            .map(|&i| {
+                let e = &self.sellers[i as usize].entry;
+                Change { index: i, amount: e.amount, seq: e.seq, head: e.head }
+            })
+            .collect();
+        self.log.insert(epoch, LogEntry { root: root.clone(), changes });
         self.snapshots.insert(epoch, Snapshot { root: root.clone(), node, positions: self.positions.clone() });
         Ok((root, UpdateStats { changed: n_changed, refreshed_leaves: refreshed, new_nodes }))
     }

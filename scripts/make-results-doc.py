@@ -20,8 +20,14 @@ def sec(x):
     return f"{x * 1000:.0f}ms" if x < 1 else f"{x:.1f}초"
 
 
+def spread(r):
+    """중앙값과 5번의 최소~최대. 공유 서버에서 재서 흔들리는 폭을 함께 보인다."""
+    return f"{sec(r['updateMedianSec'])} ({sec(min(r['updateSec']))}~{sec(max(r['updateSec']))})"
+
+
 def pct(x, d=0):
-    return f"{x * 100:.{d}f}%"
+    s = f"{x * 100:.{d}f}"
+    return (s.removesuffix(".0") if d else s) + "%"
 
 
 cost, proof, leak, detect, window, payout, dapol = (load(n) for n in ("cost", "proof", "leak", "detect", "window", "payout", "dapol"))
@@ -42,7 +48,7 @@ def acc(r):
 parts = {}
 parts["cost"] = table(
     ["방식"] + [f"거래한 판매자 {pct(x, 1)}" for x in RATES] + [f"{pct(RATES[1], 0)}일 때 보관 메모리"],
-    [[s] + [sec(C[BIG, x, s]["updateMedianSec"]) for x in RATES] + [f"{C[BIG, RATES[1], s]['snapshotMb']:,.0f}MB"] for s in SCHEMES])
+    [[s] + [spread(C[BIG, x, s]) for x in RATES] + [f"{C[BIG, RATES[1], s]['snapshotMb']:,.0f}MB"] for s in SCHEMES])
 parts["scale"] = table(
     ["판매자 수"] + SCHEMES,
     [[f"{n:,}"] + [sec(C[n, RATES[1], s]["updateMedianSec"]) for s in SCHEMES] for n in sorted({r["sellers"] for r in cost["data"]})])
@@ -70,12 +76,14 @@ parts["payout"] = table(
     ["판매자 수", "명부 재계산과 루트 대조", "배분 계산", "배분 합계 = 예치금"],
     [[f"{r['sellers']:,}", sec(r["verifySec"]), sec(r["allocateSec"]), "예" if r["paidEqualsFund"] else "아니오"] for r in payout["data"]])
 P = {r["sellers"]: r for r in proof["data"] if r["scheme"] == "naive"}
-parts["dapol"] = table(
-    ["판매자 수", "구현", "전체 생성", "증명 만들기", "검증", "증명 크기"],
-    [x for r in dapol["data"] for x in (
-        [f"{r['sellers']:,}", "DAPOL+ 0.4.0", sec(r["buildSec"]), f"{r['proveMs']:.0f}ms", f"{r['verifyMs']:.1f}ms", f"{r['proofBytes']:,}바이트"],
-        [f"{r['sellers']:,}", "이 프로젝트 (rebuild)", sec(C[r["sellers"], RATES[1], "rebuild"]["updateMedianSec"]),
-         f"{P[r['sellers']]['proveMs']:.0f}ms", f"{P[r['sellers']]['verifyMs']:.1f}ms", f"{P[r['sellers']]['proofBytes']:,}바이트"])])
+dp = dapol["proof"]
+parts["dapolBuild"] = table(
+    ["판매자 수", "DAPOL+ 0.4.0", "이 프로젝트 (rebuild)"],
+    [[f"{r['sellers']:,}", sec(r["dapolSec"]), sec(r["oursSec"])] for r in dapol["build"]])
+parts["dapolProof"] = table(
+    ["구현", "증명 만들기", "검증", "증명 크기"],
+    [[name, f"{dp[k]['proveMs']:.0f}ms", f"{dp[k]['verifyMs']:.1f}ms", f"{dp[k]['bytes']:,}바이트"]
+     for name, k in (("DAPOL+ 0.4.0", "dapol"), ("이 프로젝트", "ours"))])
 
 n, g, cv = (C[BIG, RATES[1], s]["updateMedianSec"] for s in ("naive", "group", "cover20%"))
 rb = C[BIG, RATES[1], "rebuild"]["updateMedianSec"]
@@ -93,6 +101,7 @@ fields = dict(
     never=pct(detect["data"]["neverOpen"]),
     fixedSmart=pct(D["fixedPeople", True, 0.01, 10]["detectionRate"]), catchSmart=pct(D["catchUp", True, 0.01, 10]["detectionRate"]),
     todaySmart=pct(D["todayOnly", True, 0.01, 10]["detectionRate"]),
+    dapolN=f"{dp['sellers']:,}", dapolH=dp["height"],
     proveMs=f"{P[BIG]['proveMs']:.0f}", verifyMs=f"{P[BIG]['verifyMs']:.0f}", proofBytes=f"{P[BIG]['proofBytes']:,}",
     payoutSec=sec(next(r["verifySec"] + r["allocateSec"] for r in payout["data"] if r["sellers"] == BIG)),
 )
@@ -108,6 +117,6 @@ readme = ROOT / "README.md"
 if readme.exists():
     summary = fill((ROOT / "docs/README-results.template.md").read_text(encoding="utf-8")).strip()
     s = readme.read_text(encoding="utf-8")
-    s = re.sub(r"(<!-- results:start -->\n).*?(\n<!-- results:end -->)", lambda k: k.group(1) + summary + k.group(2), s, flags=re.S)
+    s = re.sub(r"(<!-- results:start -->\n).*?(<!-- results:end -->)", lambda k: k.group(1) + summary + "\n" + k.group(2), s, flags=re.S)
     readme.write_text(s, encoding="utf-8")
 print("docs/RESULTS.md, README.md 갱신")

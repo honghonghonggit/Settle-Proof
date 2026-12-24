@@ -37,7 +37,7 @@ bash scripts/demo.sh reset && node scripts/e2e.cjs
 
 `mvn test`는 `settle_pg_test`와 `settle_bank_test` DB를 비우고 다시 만든다. `e2e.cjs`는 `playwright`가 필요하다.
 
-실험은 다른 작업 없이 하나씩 돌린다. 판매자 100만 명 갱신 실험은 메모리 8GB 이상이 필요하고 4코어에서 20분쯤 걸린다.
+실험은 다른 작업 없이 하나씩 돌린다. 판매자 100만 명 갱신 실험은 메모리 8GB 이상이 필요하고 4코어에서 20~40분 걸린다. 증명 서버는 최근 8회차를 메모리에 두는데(`KEEP_EPOCHS`), 100만 명이면 한 회차가 약 2.7GB라 1~2로 줄여야 한다.
 
 ```
 cargo build --release -p settle-lab
